@@ -1,0 +1,12 @@
+# Optional: run a real MongoDB locally.
+#   docker compose up -d
+# Then set MONGODB_URI=mongodb://127.0.0.1:27017/fsoc in server/.env
+services:
+  mongo:
+    image: mongo:7
+    container_name: fsoc-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./.mongo-data:/data/db

@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-950 text-slate-200 font-sans antialiased;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(224, 75, 63, 0.06), transparent 60%),
+    radial-gradient(800px 500px at 0% 0%, rgba(61, 220, 132, 0.05), transparent 55%);
+}
+
+/* Subtle grid backdrop */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(61, 220, 132, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 220, 132, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Animated noise/scanline overlay */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+  z-index: 60;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-ink-700/80 bg-ink-900/70 backdrop-blur-sm;
+  }
+  .panel-glow {
+    @apply panel shadow-panel;
+  }
+  .mono {
+    @apply font-mono;
+  }
+  .label {
+    @apply font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500;
+  }
+  .stat-value {
+    @apply font-mono text-2xl font-semibold text-slate-100;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium
+      transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-acid-dim disabled:opacity-40
+      disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-acid-dim/40 text-acid-300 border border-acid-dim hover:bg-acid-dim/60 hover:shadow-glow;
+  }
+  .btn-danger {
+    @apply btn bg-blood-dim/40 text-blood-400 border border-blood-dim hover:bg-blood-dim/60 hover:shadow-glow-red;
+  }
+  .btn-ghost {
+    @apply btn border border-ink-700 text-slate-300 hover:border-ink-600 hover:bg-ink-800/60;
+  }
+  .input {
+    @apply w-full rounded-md border border-ink-700 bg-ink-950/80 px-3 py-2.5 text-sm text-slate-100
+      placeholder:text-slate-600 focus:border-acid-dim focus:outline-none focus:ring-1 focus:ring-acid-dim
+      font-mono;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded border border-ink-700 bg-ink-800/70 px-2 py-0.5
+      font-mono text-[10px] uppercase tracking-wider text-slate-400;
+  }
+  .tag-cat {
+    @apply inline-flex items-center rounded border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider;
+  }
+}
+
+/* Blinking terminal cursor */
+.cursor::after {
+  content: '▊';
+  @apply text-acid-500 animate-blink ml-0.5;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0e11;
+}
+::-webkit-scrollbar-thumb {
+  background: #26313d;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #33414f;
+}
+
+/* Difficulty meter bars */
+.meter {
+  @apply h-1.5 w-full overflow-hidden rounded-full bg-ink-800;
+}
+.meter > span {
+  @apply block h-full rounded-full;
+}
